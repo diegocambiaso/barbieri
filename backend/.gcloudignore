@@ -1,0 +1,10 @@
+.git/
+.env
+.env.*
+src/
+*.map
+*.d.ts
+*.tsbuildinfo
+coverage/
+dist/__tests__/
+README.md

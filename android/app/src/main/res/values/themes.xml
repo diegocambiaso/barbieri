@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Barbieri" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/barbieri_charcoal</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="barbieri_charcoal">#11100F</color>
+    <color name="barbieri_bronze">#C9A25B</color>
+</resources>

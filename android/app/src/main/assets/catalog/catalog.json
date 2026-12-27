@@ -1,0 +1,463 @@
+{
+  "version": "1.0.0",
+  "haircuts": [
+    {
+      "id": "keep_hair",
+      "name": "Mantener mi pelo",
+      "subtitle": "Sin cambios en el cabello",
+      "category": "especial",
+      "description": "Conserva tu corte de cabello actual y enfoca la prueba únicamente en la barba o en los ajustes que indiques.",
+      "barberSpec": {
+        "guardSuggestion": "Sin cambios",
+        "stylingTip": "Mantén tu peinado habitual.",
+        "maintenance": "Según tu ritmo normal"
+      },
+      "promptDescription": "Keep the person's exact current hairstyle, length, hairline, texture, and hair color completely unchanged.",
+      "studioPrompt": "",
+      "hasGeneratedPortrait": false,
+      "isKeepCurrent": true,
+      "isCleanShaven": false
+    },
+    {
+      "id": "low_fade_textured",
+      "name": "Low Fade Texturizado",
+      "subtitle": "Degradado bajo con volumen natural",
+      "category": "corto",
+      "description": "Degradado bajo alrededor de orejas y nuca con parte superior corta y textura mate despeinada.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales 0.5 a 2 en degradado bajo; tijera texturizada arriba (4-6 cm)",
+        "stylingTip": "Aplica polvo de textura o arcilla mate con los dedos hacia adelante.",
+        "maintenance": "Cada 2 a 3 semanas"
+      },
+      "promptDescription": "a modern low fade textured haircut with a subtle low taper fade blending cleanly just above the ears and nape, and 4 to 6 cm of choppy matte textured hair on top styled slightly forward and upward",
+      "studioPrompt": "a stylish 29-year-old Hispanic man with a low fade textured haircut (subtle low fade above ears and nape, matte choppy textured top 5cm styled casually forward), clean shaven face",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "mid_fade_crop",
+      "name": "French Crop",
+      "subtitle": "Flequillo recto y degradado medio",
+      "category": "corto",
+      "description": "Corte urbano de bajo mantenimiento con flequillo corto definido y degradado limpio a media altura.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales 0.5 a 1.5 en mid fade; parte superior 3-4 cm con flequillo recto",
+        "stylingTip": "Seca hacia adelante y define las puntas con cera mate ligera.",
+        "maintenance": "Cada 2 a 3 semanas"
+      },
+      "promptDescription": "a sharp French crop haircut with a clean mid fade on the sides and back, short textured hair on top combed forward into a crisp slightly textured blunt fringe across the upper forehead",
+      "studioPrompt": "a 26-year-old man with a sharp French crop haircut featuring a clean mid fade on the sides and back and short textured hair combed forward into a crisp blunt fringe, minimal stubble",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "high_skin_fade",
+      "name": "High Skin Fade",
+      "subtitle": "A ras de piel con contraste alto",
+      "category": "corto",
+      "description": "Degradado alto que nace en piel en las sienes, creando un contraste marcado y limpio con la parte superior.",
+      "barberSpec": {
+        "guardSuggestion": "Shaver / 0 en laterales hasta sien alta; arriba 3-5 cm con textura",
+        "stylingTip": "Usa pomada mate para dar altura ligera o textura controlada.",
+        "maintenance": "Cada 10 a 14 días"
+      },
+      "promptDescription": "a crisp high skin fade haircut shaved down to the skin high on the temples and back with a smooth seamless transition up to short structured textured hair on the crown",
+      "studioPrompt": "a 28-year-old man with a crisp high skin fade haircut shaved to skin high on the sides and seamless blend into short structured textured dark hair on top, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "buzz_cut_fade",
+      "name": "Buzz Cut con Fade",
+      "subtitle": "Rapado uniforme y contornos nítidos",
+      "category": "rapado",
+      "description": "Corte muy corto y geométrico en la parte superior, suavizado en los laterales con degradado a piel.",
+      "barberSpec": {
+        "guardSuggestion": "Parte superior con peine #2 o #3; laterales skin fade desde 0",
+        "stylingTip": "Sin peinado necesario; hidrata el cuero cabelludo con loción ligera.",
+        "maintenance": "Cada 10 a 14 días"
+      },
+      "promptDescription": "a clean buzz cut with fade featuring evenly clipped very short hair (#2 to #3 guard) on top, crisp natural hairline lineup, and a smooth skin taper fade on the sides and temples",
+      "studioPrompt": "a 31-year-old man with a clean buzz cut with fade, #2 guard uniform short top, crisp hairline lineup, smooth skin fade on the sides, clean shaven face",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "taper_fade",
+      "name": "Taper Fade Clásico",
+      "subtitle": "Patillas y nuca degradadas, resto natural",
+      "category": "corto",
+      "description": "Mantiene volumen natural alrededor de las orejas y solo desvanece patillas y nuca para un look pulido.",
+      "barberSpec": {
+        "guardSuggestion": "Taper 0 a 2 en patillas y nuca; tijera en laterales y arriba (5-7 cm)",
+        "stylingTip": "Seca con cepillo suave y fija con crema moldeadora natural.",
+        "maintenance": "Cada 3 semanas"
+      },
+      "promptDescription": "a classic taper fade haircut with natural scissor-cut length around the ears and upper sides, clean low fading solely at the temples, sideburns, and neckline, and neat medium-short hair on top",
+      "studioPrompt": "a 30-year-old man with a classic taper fade haircut, clean faded temples and sideburns, natural neat dark brown hair with light volume on top, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "quiff_moderno",
+      "name": "Quiff Moderno",
+      "subtitle": "Volumen frontal con laterales cortos",
+      "category": "medio",
+      "description": "Frontal levantado con textura natural y movimiento hacia atrás, equilibrado con laterales cortos y degradados.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales #1.5 a #3 en degradado medio; frontal 7-9 cm escalonado",
+        "stylingTip": "Seca el frente hacia arriba con secador y sella con pasta mate.",
+        "maintenance": "Cada 3 a 4 semanas"
+      },
+      "promptDescription": "a modern textured quiff haircut with faded short sides, longer hair at the front lifted up and swept softly back with airy volume and natural matte texture",
+      "studioPrompt": "a 29-year-old man with a modern textured quiff haircut, neatly faded short sides and voluminous matte dark hair lifted up at the front, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "pompadour",
+      "name": "Pompadour Clásico",
+      "subtitle": "Elegancia estructurada de barbería",
+      "category": "medio",
+      "description": "Un volumen esculpido hacia arriba y atrás desde la frente con brillo satinado y laterales prolijos.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales #1 a #2 o tijera; arriba 8-11 cm peinado atrás",
+        "stylingTip": "Aplica pomada de fijación media con brillo natural y peine de púas medias.",
+        "maintenance": "Cada 3 semanas"
+      },
+      "promptDescription": "a classic barbershop pompadour haircut with neatly tapered short sides and longer sculpted top hair swept smoothly upward and back from the forehead with satin shine and clean silhouette",
+      "studioPrompt": "a 33-year-old man with a classic barbershop pompadour haircut, neatly tapered sides and polished swept-back voluminous top with natural satin finish, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "side_part",
+      "name": "Raya al Lado",
+      "subtitle": "Clásico ejecutivo impecable",
+      "category": "clasico",
+      "description": "Raya lateral natural bien definida con laterales afilados y caída limpia hacia un lado.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales #2 a #3 en taper clásico; arriba 6-8 cm con partición natural",
+        "stylingTip": "Peina en húmedo siguiendo la raya y usa crema o pomada de bajo brillo.",
+        "maintenance": "Cada 3 a 4 semanas"
+      },
+      "promptDescription": "a timeless gentleman's side part haircut with neatly tapered sides, a clean natural parting line on one side, and smoothly combed top hair swept neatly to the opposite side with understated polish",
+      "studioPrompt": "a 35-year-old man with a timeless executive side part haircut, neatly tapered sides, crisp natural side part, smoothly combed brown hair, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "slick_back",
+      "name": "Peinado Atrás",
+      "subtitle": "Limpio, sofisticado y definido",
+      "category": "medio",
+      "description": "Cabello de longitud media peinado completamente hacia atrás con laterales desvanecidos y porte editorial.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales #1.5 a #2 en taper bajo; arriba 9-12 cm desconectado o conectado",
+        "stylingTip": "Distribuye pomada a base de agua sobre cabello ligeramente húmedo y peina hacia atrás.",
+        "maintenance": "Cada 3 a 4 semanas"
+      },
+      "promptDescription": "a sleek modern slick back haircut with neatly tapered low-fade sides and medium-long top hair combed straight back off the face with smooth controlled texture and soft natural sheen",
+      "studioPrompt": "a 32-year-old man with a sleek modern slick back haircut, neatly tapered sides and medium-length hair combed smoothly backward off the face, minimal shadow stubble",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "curly_taper",
+      "name": "Rizos con Taper",
+      "subtitle": "Textura rizada definida y fresca",
+      "category": "rizado",
+      "description": "Conserva rizos naturales con volumen controlado en la parte superior y despeja patillas y nuca con taper limpio.",
+      "barberSpec": {
+        "guardSuggestion": "Taper bajo en patillas y nuca; tijera para dar forma redonda a rizos (5-8 cm)",
+        "stylingTip": "Usa crema para rizos en cabello húmedo y seca con difusor o al aire.",
+        "maintenance": "Cada 3 a 4 semanas"
+      },
+      "promptDescription": "a defined curly taper fade haircut featuring natural tight-to-medium bouncy curls shaped evenly on top with crisp volume, and clean low skin tapers solely around the temples, sideburns, and neckline",
+      "studioPrompt": "a 25-year-old man with a curly taper fade haircut, well-defined natural dark curls shaped with balanced volume on top and clean low taper fade on temples and sideburns, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "modern_mullet",
+      "name": "Mullet Moderno",
+      "subtitle": "Laterales con taper y nuca con caída",
+      "category": "moderno",
+      "description": "Versión contemporánea y refinada con laterales rebajados en taper, parte superior texturizada y nuca ligeramente larga.",
+      "barberSpec": {
+        "guardSuggestion": "Burst/taper fade sobre orejas; arriba 5-7 cm y nuca 7-10 cm texturizada",
+        "stylingTip": "Aplica spray de sal marina y define mechones con los dedos.",
+        "maintenance": "Cada 3 semanas"
+      },
+      "promptDescription": "a refined modern mullet haircut featuring clean taper-faded sides around the ears, choppy textured medium-short hair on top, and softly layered longer hair flowing neatly at the nape of the neck",
+      "studioPrompt": "a 24-year-old man with a refined modern mullet haircut, tapered sides around the ears, textured hair on top, and neat layered longer length visible behind the neck, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "bro_flow",
+      "name": "Media Melena",
+      "subtitle": "Caída natural hacia atrás con capas",
+      "category": "largo",
+      "description": "Largo medio relajado y con movimiento natural detrás de las orejas, ideal para ondas ligeras o cabello lacio con cuerpo.",
+      "barberSpec": {
+        "guardSuggestion": "Solo tijera: capas largas conectadas (12-16 cm) despejando contorno de oreja",
+        "stylingTip": "Usa crema ligera sin fijación pesada o aceite seco en puntas.",
+        "maintenance": "Cada 6 a 8 semanas"
+      },
+      "promptDescription": "a medium-long layered bro flow hairstyle with natural wavy hair 12 to 16 cm long swept loosely back off the forehead and tucked naturally around and behind the ears with effortless volume",
+      "studioPrompt": "a 31-year-old man with a stylish medium-long bro flow hairstyle, natural dark brown wavy hair pushed loosely back off the forehead and flowing behind the ears, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "wolf_cut_masc",
+      "name": "Capas Largas",
+      "subtitle": "Movimiento editorial despeinado",
+      "category": "largo",
+      "description": "Corte largo escalonado con textura en la coronilla y mechones suaves que enmarcan el rostro con aire moderno.",
+      "barberSpec": {
+        "guardSuggestion": "Solo tijera y navaja suave: capas progresivas con textura alrededor del rostro",
+        "stylingTip": "Seca con difusor y usa crema de textura ligera para separar capas.",
+        "maintenance": "Cada 6 a 8 semanas"
+      },
+      "promptDescription": "a masculine layered long wolf cut hairstyle with feathery textured layers framing the cheekbones, airy volume at the crown, and tapered wispy ends reaching the base of the neck",
+      "studioPrompt": "a 27-year-old man with a masculine layered long wolf cut hairstyle, feathery textured dark hair framing the face with natural movement down to the neck, clean shaven",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    }
+  ],
+  "beards": [
+    {
+      "id": "keep_beard",
+      "name": "Mantener mi barba",
+      "subtitle": "Sin cambios en el vello facial",
+      "category": "especial",
+      "description": "Conserva exactamente tu barba o afeitado actual mientras pruebas un nuevo corte de cabello.",
+      "barberSpec": {
+        "guardSuggestion": "Sin cambios",
+        "stylingTip": "Mantén tu cuidado facial habitual.",
+        "maintenance": "Según tu ritmo normal"
+      },
+      "promptDescription": "Keep the person's exact current facial hair (or lack of facial hair) completely unchanged.",
+      "studioPrompt": "",
+      "hasGeneratedPortrait": false,
+      "isKeepCurrent": true,
+      "isCleanShaven": false
+    },
+    {
+      "id": "clean_shaven",
+      "name": "Afeitado al Ras",
+      "subtitle": "Rostro completamente limpio",
+      "category": "sin_barba",
+      "description": "Elimina todo el vello facial dejando la mandíbula y mejillas despejadas con acabado natural y suave.",
+      "barberSpec": {
+        "guardSuggestion": "Navaja o afeitadora al ras con toalla tibia",
+        "stylingTip": "Aplica bálsamo calmante sin alcohol después del afeitado.",
+        "maintenance": "Cada 2 a 4 días"
+      },
+      "promptDescription": "a completely clean-shaven smooth face with zero facial hair, zero mustache, and zero stubble, revealing natural healthy skin texture across the cheeks, jawline, chin, and upper lip",
+      "studioPrompt": "a 30-year-old man with a completely clean-shaven smooth face, zero beard and zero mustache, natural short neat dark hair, focused portrait highlighting clean jawline",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": true
+    },
+    {
+      "id": "stubble_3day",
+      "name": "Sombra de 3 Días",
+      "subtitle": "Ligera, pareja y muy versátil",
+      "category": "corta",
+      "description": "Vello facial muy corto y uniforme que resalta la línea de la mandíbula sin cubrir la piel por completo.",
+      "barberSpec": {
+        "guardSuggestion": "Recortadora uniforme a 2-3 mm con limpieza de cuello",
+        "stylingTip": "Hidrata rostro y vello con crema ligera para evitar resequedad.",
+        "maintenance": "Cada 3 a 4 días"
+      },
+      "promptDescription": "a neat uniform 3-day light stubble beard (about 2 to 3 mm length) covering the jawline, chin, cheeks, and mustache evenly with natural soft edges and clean lower neck",
+      "studioPrompt": "a 29-year-old man with a neat uniform 3-day light stubble beard (2-3mm), clean neckline, natural short dark hair, studio portrait highlighting facial hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "heavy_stubble",
+      "name": "Barba de 10 Días",
+      "subtitle": "Densa pero pegada al rostro",
+      "category": "corta",
+      "description": "Sombra media más tupida con líneas naturales definidas en mejillas y cuello para un aspecto robusto y cuidado.",
+      "barberSpec": {
+        "guardSuggestion": "Recortadora uniforme a 5-6 mm; contorno de cuello definido 1 dedo sobre la nuez",
+        "stylingTip": "Aplica unas gotas de aceite de barba para suavizar y dar acabado mate.",
+        "maintenance": "Cada 5 a 7 días"
+      },
+      "promptDescription": "a dense well-groomed heavy stubble beard (about 5 to 6 mm length) with full even coverage, naturally crisp cheek line, and neatly trimmed neckline",
+      "studioPrompt": "a 31-year-old man with a dense well-groomed 10-day heavy stubble beard (5-6mm), crisp neckline and natural cheek line, short neat dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "short_boxed",
+      "name": "Barba Corta Perfilada",
+      "subtitle": "Líneas limpias y simétricas",
+      "category": "media",
+      "description": "Barba corta esculpida con contornos precisos en mejillas, bigote y cuello que afila el contorno facial.",
+      "barberSpec": {
+        "guardSuggestion": "7-9 mm en mejillas, 10-12 mm en mentón; perfilado con navaja",
+        "stylingTip": "Cepilla hacia abajo con peine fino y sella con bálsamo ligero.",
+        "maintenance": "Cada semana"
+      },
+      "promptDescription": "a crisp short boxed beard (about 8 to 12 mm length) with razor-sharp sculpted cheek lines, tightly trimmed symmetrical sides tapering smoothly into a defined chin and neat mustache, and cleanly shaved neckline",
+      "studioPrompt": "a 32-year-old man with a crisp short boxed beard (8-12mm), razor-sharp cheek lines and defined neckline, neat mustache, short classic dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "corporate_beard",
+      "name": "Barba Corporativa",
+      "subtitle": "Elegante, densa y controlada",
+      "category": "media",
+      "description": "Barba media bien estructurada y redondeada con lados controlados, ideal para un porte formal y profesional.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales 10-12 mm con leve taper en patillas; mentón 15-18 mm redondeado",
+        "stylingTip": "Lava con champú para barba y aplica bálsamo moldeador mate.",
+        "maintenance": "Cada 10 a 14 días"
+      },
+      "promptDescription": "a polished medium-length corporate beard (12 to 18 mm) with dense uniform volume, neatly tapered sideburns blending into the hair, rounded sculpted bottom contour, and cleanly groomed mustache and neckline",
+      "studioPrompt": "a 36-year-old man with a polished medium corporate beard (15mm), dense uniform volume, neat rounded contour and clean sideburn blend, short neat dark hair with touch of natural texture",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "full_beard",
+      "name": "Barba Completa",
+      "subtitle": "Abundante, natural y estructurada",
+      "category": "larga",
+      "description": "Barba llena de gran densidad y largo generoso, equilibrada con recorte en laterales para evitar volumen excesivo.",
+      "barberSpec": {
+        "guardSuggestion": "Tijera a mano alzada en laterales y mentón (3-5 cm de largo total)",
+        "stylingTip": "Peina con cepillo de cerdas de jabalí y usa aceite hidratante diario.",
+        "maintenance": "Cada 2 a 3 semanas"
+      },
+      "promptDescription": "a rich full well-groomed beard (3 to 5 cm length) with thick natural density, neatly structured sides, softly squared full chin volume, and a groomed full mustache blended seamlessly",
+      "studioPrompt": "a 34-year-old man with a rich full well-groomed beard (4cm long), thick even density, structured sides and sculpted full chin, short neat dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "ducktail",
+      "name": "Barba en Punta",
+      "subtitle": "Estiliza y alarga la mandíbula",
+      "category": "larga",
+      "description": "Lados más perfilados y largo progresivo hacia el centro del mentón para afinar rostros redondos o cuadrados.",
+      "barberSpec": {
+        "guardSuggestion": "Laterales 8-12 mm con caída progresiva hasta 3-5 cm en la punta del mentón",
+        "stylingTip": "Seca el mentón hacia abajo con cepillo redondo y fija la forma con bálsamo.",
+        "maintenance": "Cada 2 semanas"
+      },
+      "promptDescription": "a stylish ducktail beard featuring tightly trimmed tapered sides along the cheeks that gradually lengthen toward a sharp subtly pointed full chin tip (3 to 5 cm at the center), with a neat sculpted mustache",
+      "studioPrompt": "a 33-year-old man with a stylish ducktail beard, tapered neat sides gradually lengthening into a defined pointed chin tip, crisp cheek line and mustache, short neat dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "goatee_anchor",
+      "name": "Candado / Perilla",
+      "subtitle": "Enfoque en bigote y mentón",
+      "category": "parcial",
+      "description": "Mejillas limpias y vello facial concentrado con precisión alrededor de la boca y el mentón.",
+      "barberSpec": {
+        "guardSuggestion": "Mejillas y cuello a ras; bigote y mentón a 6-9 mm bien perfilados",
+        "stylingTip": "Define los bordes con recortadora de detalle cada 3 días.",
+        "maintenance": "Cada 4 a 5 días"
+      },
+      "promptDescription": "a crisp neatly trimmed circle goatee beard combining a shaped mustache connected symmetrically around the mouth to a well-defined chin beard (6 to 9 mm length), with completely clean-shaven cheeks and jawline sides",
+      "studioPrompt": "a 30-year-old man with a crisp neatly trimmed goatee beard connecting mustache and chin (7mm) with completely clean-shaven cheeks and sides, short neat dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    },
+    {
+      "id": "classic_mustache",
+      "name": "Bigote Clásico",
+      "subtitle": "Protagonismo vintage con rostro limpio",
+      "category": "parcial",
+      "description": "Bigote bien poblado y recortado sobre la línea del labio, acompañado de mejillas y mentón completamente rasurados.",
+      "barberSpec": {
+        "guardSuggestion": "Bigote con tijera sobre línea del labio superior; resto del rostro afeitado al ras",
+        "stylingTip": "Peina hacia los lados y aplica un toque mínimo de cera si deseas fijación.",
+        "maintenance": "Cada 3 a 5 días"
+      },
+      "promptDescription": "a bold classic chevron mustache neatly trimmed just along the upper lip line with full natural density, paired with completely clean-shaven cheeks, chin, jawline, and neck",
+      "studioPrompt": "a 31-year-old man with a bold classic chevron mustache neatly trimmed along the upper lip line, completely clean-shaven cheeks and chin, short neat dark hair",
+      "hasGeneratedPortrait": true,
+      "isKeepCurrent": false,
+      "isCleanShaven": false
+    }
+  ],
+  "hairCategories": [
+    { "id": "todos", "label": "Todos" },
+    { "id": "corto", "label": "Corto" },
+    { "id": "medio", "label": "Medio" },
+    { "id": "largo", "label": "Largo" },
+    { "id": "rizado", "label": "Rizado" },
+    { "id": "clasico", "label": "Clásico" },
+    { "id": "moderno", "label": "Moderno" },
+    { "id": "rapado", "label": "Rapado" }
+  ],
+  "beardCategories": [
+    { "id": "todos", "label": "Todos" },
+    { "id": "sin_barba", "label": "Sin barba" },
+    { "id": "corta", "label": "Corta" },
+    { "id": "media", "label": "Media" },
+    { "id": "larga", "label": "Larga" },
+    { "id": "parcial", "label": "Parcial" }
+  ],
+  "fadeTypes": [
+    { "id": "ninguno", "label": "Según el corte", "prompt": "" },
+    { "id": "bajo", "label": "Bajo", "prompt": "with a low fade starting just above the ears and low on the nape" },
+    { "id": "medio", "label": "Medio", "prompt": "with a mid fade starting halfway up the sides and back" },
+    { "id": "alto", "label": "Alto", "prompt": "with a high fade starting near the upper temples" },
+    { "id": "skin", "label": "Skin fade", "prompt": "with a razor-clean skin fade blended seamlessly from bare skin" }
+  ],
+  "topLengths": [
+    { "id": "default", "label": "Según el corte", "prompt": "" },
+    { "id": "muy_corto", "label": "Muy corto", "prompt": "trimmed noticeably shorter on top" },
+    { "id": "corto", "label": "Corto", "prompt": "kept short and compact on top" },
+    { "id": "medio", "label": "Medio", "prompt": "with balanced medium length on top" },
+    { "id": "largo", "label": "Largo", "prompt": "left noticeably longer with extra flow and volume on top" }
+  ],
+  "hairColors": [
+    { "id": "natural", "label": "Natural", "prompt": "" },
+    { "id": "negro", "label": "Negro", "prompt": "rich natural jet black hair color" },
+    { "id": "castano", "label": "Castaño", "prompt": "warm natural dark brown hair color" },
+    { "id": "rubio_oscuro", "label": "Rubio oscuro", "prompt": "natural dark blonde light brown hair color" },
+    { "id": "ceniza", "label": "Ceniza", "prompt": "subtle cool ash silver-brown hair tone" },
+    { "id": "platinado", "label": "Platinado", "prompt": "editorial cool platinum blonde dyed hair color" }
+  ],
+  "quickRefinements": [
+    "Fade más alto",
+    "Barba más corta",
+    "Más volumen arriba",
+    "Barba más tupida",
+    "Contorno más marcado",
+    "Acabado más natural"
+  ]
+}

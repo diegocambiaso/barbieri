@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbieri — Tu próximo corte antes de la silla</title>
+  <style>
+    :root {
+      --bg: #11100F;
+      --surface: #1B1917;
+      --surface-elevated: #262320;
+      --bronze: #C9A25B;
+      --bronze-soft: #E0BE7D;
+      --ivory: #EFECE6;
+      --taupe: #A69F95;
+      --rule: #312D29;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.55;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid var(--rule);
+      background-color: var(--surface);
+      padding: 36px 28px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.3rem;
+      letter-spacing: 0.02em;
+      margin: 0 0 8px 0;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+    .subtitle {
+      margin: 0 0 28px 0;
+      color: var(--taupe);
+      font-size: 1rem;
+    }
+    .divider {
+      height: 1px;
+      background-color: var(--rule);
+      margin: 24px 0;
+      border: 0;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--bronze);
+      color: #17120A;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 20px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover, .btn:focus-visible {
+      background-color: var(--bronze-soft);
+      outline: 2px solid var(--ivory);
+      outline-offset: 2px;
+    }
+    .meta {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--taupe);
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0 0 12px 0;
+      color: var(--ivory);
+    }
+    ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--taupe);
+      font-size: 0.94rem;
+    }
+    li + li { margin-top: 8px; }
+    .privacy {
+      font-size: 0.88rem;
+      color: var(--taupe);
+      margin: 0;
+    }
+    strong { color: var(--ivory); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">Barbieri</h1>
+    <p class="subtitle">Explora cortes de pelo y estilos de barba, pruébalos sobre tu foto y lleva la ficha técnica directa a tu barbero.</p>
+
+    <a class="btn" href="__APK_DOWNLOAD_URL__">Descargar APK para Android</a>
+    <p class="meta">Android 8.0 o superior · Prueba virtual con Nano Banana 2.1</p>
+
+    <hr class="divider" />
+
+    <h2>Cómo instalar en tu teléfono</h2>
+    <ol>
+      <li>Pulsa el botón <strong>Descargar APK para Android</strong> desde tu celular.</li>
+      <li>Al terminar la descarga, abre el archivo <strong>barbieri-android.apk</strong>.</li>
+      <li>Si Android lo solicita, autoriza instalar apps desde tu navegador y confirma la instalación.</li>
+    </ol>
+
+    <hr class="divider" />
+
+    <p class="privacy"><strong>Privacidad:</strong> No necesitas crear cuenta. Tu fotografía se procesa de forma temporal para generar la vista previa y nunca se guarda en el servidor. Tus favoritos e historial viven solo en tu teléfono.</p>
+  </main>
+</body>
+</html>
