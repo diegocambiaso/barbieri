@@ -1,0 +1,59 @@
+name: Barbieri Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build APK & publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run unit tests and assemble debug APK
+        working-directory: android
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
+      - name: Prepare APK asset
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk barbieri-android.apk
+          ls -lh barbieri-android.apk
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          cat <<'EOF' > /tmp/release-notes.md
+          ## Barbieri — Catálogo completo + Modo Google Colab gratis ($0)
+
+          - **APK Android nativo** (`barbieri-android.apk`, minSdk 26 / Android 8+) con **22/22 retratos editoriales offline** (14 cortes de cabello + 10 estilos de barba).
+          - **Prueba virtual gratuita ($0)** con el notebook 1-clic de Google Colab (GPU T4 + **`black-forest-labs/FLUX.2-klein-4B`**, Apache 2.0, sin tarjeta de crédito ni token de Hugging Face):
+            https://colab.research.google.com/github/diegocambiaso/barbieri/blob/main/colab/barbieri_colab_server.ipynb
+
+          ### Cómo probarlo en 4 pasos
+          1. Descarga e instala **`barbieri-android.apk`** en tu teléfono Android.
+          2. Abre el notebook de Google Colab desde el enlace de arriba.
+          3. Selecciona **Entorno de ejecución → Cambiar tipo de entorno de ejecución → T4 GPU** y ejecuta las celdas **1, 2 y 3**.
+          4. Copia la URL HTTPS (`https://....trycloudflare.com`) que imprime la Celda 3, abre **Barbieri → Ajustes (engranaje)**, pégala, pulsa **Probar conexión** y luego **Guardar**.
+          EOF
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" barbieri-android.apk --clobber
+          else
+            gh release create "$TAG_NAME" barbieri-android.apk \
+              --title "Barbieri ${TAG_NAME}" \
+              --notes-file /tmp/release-notes.md
+          fi

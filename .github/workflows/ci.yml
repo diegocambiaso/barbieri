@@ -45,3 +45,17 @@ jobs:
           name: barbieri-android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  colab:
+    name: Colab Server (unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install fastapi uvicorn httpx pillow pydantic
+      - name: Run unit tests
+        run: PYTHONPATH=colab python3 -m unittest -v colab/test_server.py
+
