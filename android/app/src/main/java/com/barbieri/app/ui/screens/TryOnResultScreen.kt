@@ -84,6 +84,7 @@ fun TryOnResultScreen(
     onSavePhoto: () -> Unit,
     onSharePhoto: () -> Unit,
     onTryAnotherStyle: () -> Unit,
+    onOpenSettings: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,7 +93,7 @@ fun TryOnResultScreen(
     val loadingPhrases = remember {
         listOf(
             "Analizando rasgos y luz...",
-            "Aplicando corte y barba con Nano Banana...",
+            "Aplicando tu nuevo corte y barba...",
             "Afinando transiciones y contornos..."
         )
     }
@@ -235,6 +236,10 @@ fun TryOnResultScreen(
                                 Text("Reintentar")
                             }
                             Spacer(modifier = Modifier.height(8.dp))
+                            OutlinedButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
+                                Text("Configurar servidor")
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
                             TextButton(onClick = onChangePhoto) {
                                 Text("Cambiar fotografía")
                             }

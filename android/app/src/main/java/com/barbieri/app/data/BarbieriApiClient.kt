@@ -29,7 +29,60 @@ class BarbieriApiClient(
         .readTimeout(120, TimeUnit.SECONDS)
         .build()
 
+    private val healthClient = OkHttpClient.Builder()
+        .connectTimeout(10, TimeUnit.SECONDS)
+        .readTimeout(10, TimeUnit.SECONDS)
+        .build()
+
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
+
+    suspend fun checkHealth(baseUrlOverride: String? = null): HealthResponseDto =
+        withContext(Dispatchers.IO) {
+            val baseUrl = (baseUrlOverride?.trim()?.trimEnd('/')?.takeIf { it.isNotBlank() }
+                ?: preferences.effectiveApiBaseUrl())
+            if (baseUrl.contains("example.invalid")) {
+                throw BarbieriApiException(
+                    "Aún no has configurado el servidor. Abre tu notebook en Google Colab y pega la URL en Ajustes."
+                )
+            }
+            if (!baseUrl.startsWith("https://") && !baseUrl.startsWith("http://")) {
+                throw BarbieriApiException(
+                    "La URL debe comenzar con https:// (por ejemplo https://tu-tunel.trycloudflare.com)."
+                )
+            }
+
+            val request = Request.Builder()
+                .url("$baseUrl/health")
+                .addHeader("X-Barbieri-App-Key", BuildConfig.APP_CLIENT_TOKEN)
+                .get()
+                .build()
+
+            try {
+                healthClient.newCall(request).execute().use { response ->
+                    val bodyText = response.body?.string().orEmpty()
+                    if (!response.isSuccessful) {
+                        throw BarbieriApiException(
+                            "El servidor respondió con error ${response.code}. Verifica que la URL esté activa."
+                        )
+                    }
+                    json.decodeFromString<HealthResponseDto>(bodyText)
+                }
+            } catch (e: BarbieriApiException) {
+                throw e
+            } catch (_: SocketTimeoutException) {
+                throw BarbieriApiException(
+                    "El servidor tardó demasiado en responder. Confirma que la Celda 3 de Colab esté ejecutándose."
+                )
+            } catch (_: IOException) {
+                throw BarbieriApiException(
+                    "No se pudo conectar con esa URL. Revisa que el túnel de Colab siga encendido y tu internet activo."
+                )
+            } catch (_: Exception) {
+                throw BarbieriApiException(
+                    "La dirección respondió, pero no parece ser un servidor válido de Barbieri."
+                )
+            }
+        }
 
     suspend fun generateTryOn(
         photoBase64: String,
@@ -68,7 +121,7 @@ class BarbieriApiClient(
     private inline fun <reified T> executePost(url: String, jsonBody: String): T {
         if (url.contains("example.invalid")) {
             throw BarbieriApiException(
-                "El servidor aún no está configurado. Puedes indicar la URL en Ajustes."
+                "Aún no has configurado el servidor. Abre tu notebook en Google Colab y pega la URL en Ajustes."
             )
         }
 

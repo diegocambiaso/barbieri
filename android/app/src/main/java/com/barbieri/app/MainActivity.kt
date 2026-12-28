@@ -90,6 +90,7 @@ private fun BarbieriApp(viewModel: BarbieriViewModel) {
     val history by viewModel.history.collectAsStateWithLifecycle()
     val lastSelfiePath by viewModel.lastSelfiePath.collectAsStateWithLifecycle()
     val customApiUrl by viewModel.customApiUrl.collectAsStateWithLifecycle()
+    val connectionTestState by viewModel.connectionTestState.collectAsStateWithLifecycle()
     val resultState by viewModel.resultState.collectAsStateWithLifecycle()
 
     var showModifiersSheet by remember { mutableStateOf(false) }
@@ -258,6 +259,7 @@ private fun BarbieriApp(viewModel: BarbieriViewModel) {
                             launchSingleTop = true
                         }
                     },
+                    onOpenSettings = { showSettingsSheet = true },
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -277,6 +279,9 @@ private fun BarbieriApp(viewModel: BarbieriViewModel) {
         SettingsSheet(
             currentCustomUrl = customApiUrl,
             defaultApiUrl = BuildConfig.API_BASE_URL,
+            connectionTestState = connectionTestState,
+            onTestConnection = viewModel::testConnection,
+            onResetConnectionTest = viewModel::resetConnectionTest,
             onSaveCustomUrl = viewModel::updateCustomApiUrl,
             onClearLastSelfie = viewModel::clearLastSelfie,
             onClearHistory = viewModel::clearAllHistory,

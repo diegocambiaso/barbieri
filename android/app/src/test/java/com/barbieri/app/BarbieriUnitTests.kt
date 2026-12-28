@@ -142,4 +142,21 @@ class BarbieriUnitTests {
         assertEquals(10, catalog.beards.size)
         assertTrue(catalog.quickRefinements.isNotEmpty())
     }
+
+    @Test
+    fun healthResponse_deserializesCleanly() {
+        val payload = """
+            {
+              "status": "ok",
+              "service": "barbieri-colab-api",
+              "model": "black-forest-labs/FLUX.2-klein-4B",
+              "catalogVersion": "1.0.0"
+            }
+        """.trimIndent()
+        val parsed = json.decodeFromString<com.barbieri.app.data.HealthResponseDto>(payload)
+        assertEquals("ok", parsed.status)
+        assertEquals("barbieri-colab-api", parsed.service)
+        assertEquals("black-forest-labs/FLUX.2-klein-4B", parsed.model)
+        assertEquals("1.0.0", parsed.catalogVersion)
+    }
 }

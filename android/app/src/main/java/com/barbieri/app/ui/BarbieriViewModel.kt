@@ -35,6 +35,13 @@ private data class UndoSnapshot(
     val interactionId: String?
 )
 
+sealed interface ConnectionTestState {
+    data object Idle : ConnectionTestState
+    data object Testing : ConnectionTestState
+    data class Success(val service: String, val model: String) : ConnectionTestState
+    data class Error(val message: String) : ConnectionTestState
+}
+
 class BarbieriViewModel(
     application: Application,
     private val container: AppContainer
@@ -64,6 +71,9 @@ class BarbieriViewModel(
 
     private val _customApiUrl = MutableStateFlow(container.preferences.customApiBaseUrl)
     val customApiUrl: StateFlow<String> = _customApiUrl.asStateFlow()
+
+    private val _connectionTestState = MutableStateFlow<ConnectionTestState>(ConnectionTestState.Idle)
+    val connectionTestState: StateFlow<ConnectionTestState> = _connectionTestState.asStateFlow()
 
     val favorites: StateFlow<List<FavoriteComboEntity>> = container.dao.observeFavorites()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -392,6 +402,27 @@ class BarbieriViewModel(
                 _snackbarEvents.emit("No se pudo generar la imagen de la ficha")
             }
         }
+    }
+
+    fun testConnection(urlInput: String) {
+        _connectionTestState.value = ConnectionTestState.Testing
+        viewModelScope.launch {
+            try {
+                val res = container.apiClient.checkHealth(urlInput)
+                _connectionTestState.value = ConnectionTestState.Success(
+                    service = res.service,
+                    model = res.model
+                )
+            } catch (e: Exception) {
+                _connectionTestState.value = ConnectionTestState.Error(
+                    e.message ?: "No se pudo conectar con el servidor."
+                )
+            }
+        }
+    }
+
+    fun resetConnectionTest() {
+        _connectionTestState.value = ConnectionTestState.Idle
     }
 
     fun updateCustomApiUrl(url: String) {

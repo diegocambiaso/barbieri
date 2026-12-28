@@ -126,6 +126,14 @@ data class ApiErrorDto(
     val message: String = "Ocurrió un error al procesar la solicitud."
 )
 
+@Serializable
+data class HealthResponseDto(
+    val status: String,
+    val service: String = "",
+    val model: String = "",
+    val catalogVersion: String = ""
+)
+
 fun canRunTryOn(
     haircut: StyleItem?,
     beard: StyleItem?,
